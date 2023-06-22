@@ -2,7 +2,7 @@
 
 This repository contains the source code for the RSpec Autograder developed at UC Berkeley. 
 
-## Quickstart:
+## Quickstart
 
 Add the following fields to `info.json` in the question you would like to autograde
 ```json
