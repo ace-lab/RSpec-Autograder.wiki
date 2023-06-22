@@ -2,8 +2,9 @@
 
 This repository contains the source code for the RSpec Autograder developed at UC Berkeley. 
 
-## Quickstart
+## Usage
 
+### `info.json`
 Add the following fields to `info.json` in the question you would like to autograde
 ```json
 "gradingMethod": "External",
@@ -15,7 +16,8 @@ Add the following fields to `info.json` in the question you would like to autogr
     }
 ```
 
-A question writer must create the following in their PrairieLearn question
+### `tests/` directory
+A question writer must create the following in their Prairielearn question:
 - the folder `tests/` in the root directory of their question 
   - subfolder `tests/common/`
     - which will contain the code that is shared between [variants](https://github.com/ace-lab/RSpec-Autograder/wiki/Glossary#variant)*
@@ -53,3 +55,13 @@ tests/
 ```
 *The student would need to submit additional files in the file submission box on the right of each question, but this feature has not yet been tested
 
+### Grading non-FPP questions
+
+The default search location for a student submission is in `data['submitted_answers']['student-parsons-solution']`. If you are not collecting code from a student in an [FPP](https://github.com/ace-lab/RSpec-Autograder/wiki/Glossary#faded-parsons-problem), you may provide the file `tests/submission_processing.py` with the function `prepSubmission` that will prepare the files needed in step 7 of the [grading process](https://github.com/ace-lab/RSpec-Autograder/wiki/Grading-Structure). Below is an explanation of the function's requirements.
+
+```python
+prepSubmission(data: Dict, ROOT_DIR: str, SUBMISSION_DIR: str) -> None
+```
+- `data` is the `data.json` file provided by prairielearn parsed into a dictionary. The student's submission data will be contained under the key `'submitted_answers'`
+- `ROOT_DIR` is the root directory of the question as it was loaded into the autograder (i.e. `/grade/`) 
+- `SUBMISSION_DIR` is the directory into which the files the function must produce must be written as per step 7 of the [grading process](https://github.com/ace-lab/RSpec-Autograder/wiki/Grading-Structure)
